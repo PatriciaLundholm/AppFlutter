@@ -1,13 +1,7 @@
 class Exercise {
   final String name;
-  final List<SetEntry> sets;
-
-  Exercise({required this.name, required this.sets});
-}
-
-class SetEntry {
   final int reps;
-  final double weight;
+  final String description;
 
-  SetEntry(this.reps, this.weight);
+  Exercise({required this.name, required this.reps, required this.description});
 }
