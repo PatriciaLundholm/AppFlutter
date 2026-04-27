@@ -1,71 +1,40 @@
 import 'package:flutter/material.dart';
-import 'create_workout_screen.dart';
-import 'log_workout_screen.dart';
-import 'history_screen.dart';
-import 'progress_screen.dart';
-import '../widgets/menu_button.dart';
+import 'package:hive/hive.dart';
+import '../models/workout.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String? selectedWorkoutId;
+
+  @override
   Widget build(BuildContext context) {
+    final box = Hive.box<Workout>('workouts');
+    final workouts = box.values.toList();
+
     return Scaffold(
-      appBar: AppBar(title: const Text('My Workouts')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            MenuButton(
-              text: "Skapa pass",
-              icon: Icons.add,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CreateWorkoutScreen(),
-                  ),
-                );
-              },
-            ),
-            MenuButton(
-              text: "Logga pass",
-              icon: Icons.edit,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const LogWorkoutScreen(),
-                  ),
-                );
-              },
-            ),
-            MenuButton(
-              text: "Tidigare pass",
-              icon: Icons.history,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const HistoryScreen(),
-                  ),
-                );
-              },
-            ),
-            MenuButton(
-              text: "Progress",
-              icon: Icons.show_chart,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProgressScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
+      appBar: AppBar(title: const Text("Gym App")),
+      body: Column(
+        children: [
+          DropdownButton<String>(
+            value: selectedWorkoutId,
+            hint: const Text("Select workout"),
+            items: workouts.map((w) {
+              return DropdownMenuItem(
+                value: w.id,
+                child: Text(w.name),
+              );
+            }).toList(),
+            onChanged: (value) {
+              setState(() => selectedWorkoutId = value);
+            },
+          ),
+        ],
       ),
     );
   }

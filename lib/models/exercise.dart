@@ -1,7 +1,17 @@
-class Exercise {
-  final String name;
-  final int reps;
-  final String description;
+import 'package:hive/hive.dart';
 
-  Exercise({required this.name, required this.reps, required this.description});
+part 'exercise.g.dart';
+
+@HiveType(typeId: 2)
+class Exercise extends HiveObject {
+  @HiveField(0)
+  final String id;
+
+  @HiveField(1)
+  final String name;
+
+  @HiveField(2)
+  final String workoutId;
+
+  Exercise({required this.id, required this.name, required this.workoutId});
 }

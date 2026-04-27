@@ -1,13 +1,29 @@
-class Workout {
+import 'package:hive/hive.dart';
+
+part 'workout.g.dart';
+
+@HiveType(typeId: 1)
+class Workout extends HiveObject {
+  @HiveField(0)
+  final String id;
+
+  @HiveField(1)
   final String name;
-  final String bodyPart;
+
+  @HiveField(2)
   final DateTime date;
-  final List<String> exercises;
+
+  @HiveField(3)
+  final String bodyPart;
+
+  @HiveField(4)
+  final List<String> exerciseIds;
 
   Workout({
+    required this.id,
     required this.name,
-    required this.bodyPart,
     required this.date,
-    required this.exercises,
+    required this.bodyPart,
+    required this.exerciseIds,
   });
 }
